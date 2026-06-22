@@ -57,7 +57,7 @@ It does not open WebSocket connections, execute HTTP calls or guarantee that eve
 
 - module: `github.com/animalab-netizen/go-drmanhatan`
 - package: `drmanhatan`
-- version: `0.1.0`
+- version: `0.1.1`
 
 Installation:
 
