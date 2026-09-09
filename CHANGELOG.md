@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.1
+## 0.1.2
 
-- created the standalone `go-drmanhatan` package
+- created the standalone `go-drmanhattan` package
 - added immutable event modeling
 - added observer-based event publication
 - added enricher pipeline support

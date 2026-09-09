@@ -1,4 +1,4 @@
-package drmanhatan
+package drmanhattan
 
 import "testing"
 
@@ -55,12 +55,12 @@ func TestDefaultEventBusKeepsOrderAndIsolatesPanic(t *testing.T) {
 	}
 }
 
-func TestDrManhatanPublishesWebSocketEvents(t *testing.T) {
+func TestDrManhattanPublishesWebSocketEvents(t *testing.T) {
 	rec := &recorder{}
 	bus := NewDefaultEventBus(nil, nil)
 	bus.Subscribe(rec)
 
-	tracker := NewDrManhatan(bus, NewEventFactory(&CommonMetadata{AppVersion: "1.0.0"}, nil))
+	tracker := NewDrManhattan(bus, NewEventFactory(&CommonMetadata{AppVersion: "1.0.0"}, nil))
 	endpoint := ProtocolEndpoint{
 		Name:    "chat",
 		Address: "wss://socket.example.com",
@@ -93,7 +93,7 @@ func TestProtocolSessionTrackerEmitsHeartbeatAndReconnect(t *testing.T) {
 	bus := NewDefaultEventBus(nil, nil)
 	bus.Subscribe(rec)
 
-	tracker := NewDrManhatan(bus, NewEventFactory(nil, nil))
+	tracker := NewDrManhattan(bus, NewEventFactory(nil, nil))
 	session := tracker.ProtocolSession(ProtocolMqtt, ProtocolEndpoint{Name: "broker"}, "mqtt-9")
 	code := 1001
 	graceful := false

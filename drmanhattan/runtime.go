@@ -1,4 +1,4 @@
-package drmanhatan
+package drmanhattan
 
 import "strconv"
 
@@ -423,72 +423,72 @@ func (factory *EventFactory) enrichProtocolEvent(name string, protocol Protocol,
 	return factory.enrich(NewEvent(name, mapped))
 }
 
-type DrManhatan struct {
+type DrManhattan struct {
 	bus     EventBus
 	factory *EventFactory
 }
 
-func NewDrManhatan(bus EventBus, factory *EventFactory) *DrManhatan {
-	return &DrManhatan{bus: bus, factory: factory}
+func NewDrManhattan(bus EventBus, factory *EventFactory) *DrManhattan {
+	return &DrManhattan{bus: bus, factory: factory}
 }
 
-func (dr *DrManhatan) Publish(event Event) {
+func (dr *DrManhattan) Publish(event Event) {
 	dr.bus.Publish(event)
 }
 
-func (dr *DrManhatan) ScreenViewed(screenName string) {
+func (dr *DrManhattan) ScreenViewed(screenName string) {
 	dr.Publish(dr.factory.ScreenViewed(screenName))
 }
 
-func (dr *DrManhatan) Tap(screenName string, action string) {
+func (dr *DrManhattan) Tap(screenName string, action string) {
 	dr.Publish(dr.factory.Tap(screenName, action))
 }
 
-func (dr *DrManhatan) HTTPError(screenName string, error HttpError) {
+func (dr *DrManhattan) HTTPError(screenName string, error HttpError) {
 	dr.Publish(dr.factory.HTTPError(screenName, error))
 }
 
-func (dr *DrManhatan) Custom(name string, attributes Attributes) {
+func (dr *DrManhattan) Custom(name string, attributes Attributes) {
 	dr.Publish(dr.factory.Custom(name, attributes))
 }
 
-func (dr *DrManhatan) ProtocolConnectionStarted(protocol Protocol, endpoint ProtocolEndpoint, sessionID string, attributes Attributes) {
+func (dr *DrManhattan) ProtocolConnectionStarted(protocol Protocol, endpoint ProtocolEndpoint, sessionID string, attributes Attributes) {
 	dr.Publish(dr.factory.ProtocolConnectionStarted(protocol, endpoint, sessionID, attributes))
 }
 
-func (dr *DrManhatan) ProtocolConnectionOpened(protocol Protocol, endpoint ProtocolEndpoint, sessionID string, attributes Attributes) {
+func (dr *DrManhattan) ProtocolConnectionOpened(protocol Protocol, endpoint ProtocolEndpoint, sessionID string, attributes Attributes) {
 	dr.Publish(dr.factory.ProtocolConnectionOpened(protocol, endpoint, sessionID, attributes))
 }
 
-func (dr *DrManhatan) ProtocolMessage(protocol Protocol, endpoint ProtocolEndpoint, message ProtocolMessage, sessionID string) {
+func (dr *DrManhattan) ProtocolMessage(protocol Protocol, endpoint ProtocolEndpoint, message ProtocolMessage, sessionID string) {
 	dr.Publish(dr.factory.ProtocolMessage(protocol, endpoint, message, sessionID))
 }
 
-func (dr *DrManhatan) ProtocolConnectionClosed(protocol Protocol, endpoint ProtocolEndpoint, close ProtocolClose, sessionID string) {
+func (dr *DrManhattan) ProtocolConnectionClosed(protocol Protocol, endpoint ProtocolEndpoint, close ProtocolClose, sessionID string) {
 	dr.Publish(dr.factory.ProtocolConnectionClosed(protocol, endpoint, close, sessionID))
 }
 
-func (dr *DrManhatan) ProtocolFailure(protocol Protocol, endpoint ProtocolEndpoint, failure ProtocolFailure, sessionID string) {
+func (dr *DrManhattan) ProtocolFailure(protocol Protocol, endpoint ProtocolEndpoint, failure ProtocolFailure, sessionID string) {
 	dr.Publish(dr.factory.ProtocolFailure(protocol, endpoint, failure, sessionID))
 }
 
-func (dr *DrManhatan) ProtocolReconnectScheduled(protocol Protocol, endpoint ProtocolEndpoint, attempt int, delayMillis int, reason string, sessionID string, attributes Attributes) {
+func (dr *DrManhattan) ProtocolReconnectScheduled(protocol Protocol, endpoint ProtocolEndpoint, attempt int, delayMillis int, reason string, sessionID string, attributes Attributes) {
 	dr.Publish(dr.factory.ProtocolReconnectScheduled(protocol, endpoint, attempt, delayMillis, reason, sessionID, attributes))
 }
 
-func (dr *DrManhatan) ProtocolSession(protocol Protocol, endpoint ProtocolEndpoint, sessionID string) *ProtocolSessionTracker {
+func (dr *DrManhattan) ProtocolSession(protocol Protocol, endpoint ProtocolEndpoint, sessionID string) *ProtocolSessionTracker {
 	return &ProtocolSessionTracker{
-		drManhatan: dr,
+		drManhattan: dr,
 		protocol:   protocol,
 		Endpoint:   endpoint,
 		SessionID:  sessionID,
 	}
 }
 
-func (dr *DrManhatan) WebSocketSession(endpoint ProtocolEndpoint, sessionID string) *WebSocketSessionTracker {
+func (dr *DrManhattan) WebSocketSession(endpoint ProtocolEndpoint, sessionID string) *WebSocketSessionTracker {
 	return &WebSocketSessionTracker{
 		ProtocolSessionTracker: ProtocolSessionTracker{
-			drManhatan: dr,
+			drManhattan: dr,
 			protocol:   ProtocolWebSocket,
 			Endpoint:   endpoint,
 			SessionID:  sessionID,
@@ -497,22 +497,22 @@ func (dr *DrManhatan) WebSocketSession(endpoint ProtocolEndpoint, sessionID stri
 }
 
 type ProtocolSessionTracker struct {
-	drManhatan *DrManhatan
+	drManhattan *DrManhattan
 	protocol   Protocol
 	Endpoint   ProtocolEndpoint
 	SessionID  string
 }
 
 func (tracker *ProtocolSessionTracker) ConnectionStarted(attributes Attributes) {
-	tracker.drManhatan.ProtocolConnectionStarted(tracker.protocol, tracker.Endpoint, tracker.SessionID, attributes)
+	tracker.drManhattan.ProtocolConnectionStarted(tracker.protocol, tracker.Endpoint, tracker.SessionID, attributes)
 }
 
 func (tracker *ProtocolSessionTracker) ConnectionOpened(attributes Attributes) {
-	tracker.drManhatan.ProtocolConnectionOpened(tracker.protocol, tracker.Endpoint, tracker.SessionID, attributes)
+	tracker.drManhattan.ProtocolConnectionOpened(tracker.protocol, tracker.Endpoint, tracker.SessionID, attributes)
 }
 
 func (tracker *ProtocolSessionTracker) Message(message ProtocolMessage) {
-	tracker.drManhatan.ProtocolMessage(tracker.protocol, tracker.Endpoint, message, tracker.SessionID)
+	tracker.drManhattan.ProtocolMessage(tracker.protocol, tracker.Endpoint, message, tracker.SessionID)
 }
 
 func (tracker *ProtocolSessionTracker) InboundMessage(operation string, messageType string, correlationID string, sizeBytes *int, attributes Attributes) {
@@ -546,15 +546,15 @@ func (tracker *ProtocolSessionTracker) HeartbeatReceived(correlationID string, a
 }
 
 func (tracker *ProtocolSessionTracker) ReconnectScheduled(attempt int, delayMillis int, reason string, attributes Attributes) {
-	tracker.drManhatan.ProtocolReconnectScheduled(tracker.protocol, tracker.Endpoint, attempt, delayMillis, reason, tracker.SessionID, attributes)
+	tracker.drManhattan.ProtocolReconnectScheduled(tracker.protocol, tracker.Endpoint, attempt, delayMillis, reason, tracker.SessionID, attributes)
 }
 
 func (tracker *ProtocolSessionTracker) Failure(failure ProtocolFailure) {
-	tracker.drManhatan.ProtocolFailure(tracker.protocol, tracker.Endpoint, failure, tracker.SessionID)
+	tracker.drManhattan.ProtocolFailure(tracker.protocol, tracker.Endpoint, failure, tracker.SessionID)
 }
 
 func (tracker *ProtocolSessionTracker) Closed(close ProtocolClose) {
-	tracker.drManhatan.ProtocolConnectionClosed(tracker.protocol, tracker.Endpoint, close, tracker.SessionID)
+	tracker.drManhattan.ProtocolConnectionClosed(tracker.protocol, tracker.Endpoint, close, tracker.SessionID)
 }
 
 type WebSocketSessionTracker struct {

@@ -1,6 +1,6 @@
-# go-drmanhatan
+# go-drmanhattan
 
-`go-drmanhatan` is the Go member of the DrManhatan observability family.
+`go-drmanhattan` is the Go member of the DrManhattan observability family.
 
 The package keeps event publication and protocol telemetry explicit without importing JVM assumptions into Go code.
 
@@ -14,9 +14,9 @@ It provides a compact runtime for:
 
 The goal is to make event flow easier to standardize, easier to reason about, and less vulnerable to common mistakes around vendor coupling, protocol lifecycle tracking, retry visibility and message-oriented observability.
 
-## Why Use DrManhatan
+## Why Use DrManhattan
 
-`go-drmanhatan` is useful when a system needs observability but should not let transport or telemetry concerns leak into business code.
+`go-drmanhattan` is useful when a system needs observability but should not let transport or telemetry concerns leak into business code.
 
 Typical gains include:
 
@@ -37,32 +37,32 @@ Asynchrony usually makes systems harder to interpret because cause and effect ar
 - a retry is scheduled elsewhere
 - an error is observed after the original action has already left the current call stack
 
-`go-drmanhatan` improves this by giving those steps a shared event model and a shared session context.
+`go-drmanhattan` improves this by giving those steps a shared event model and a shared session context.
 
-## What DrManhatan Does Not Claim
+## What DrManhattan Does Not Claim
 
-`go-drmanhatan` does not try to replace your network stack, your analytics provider or your monitoring backend.
+`go-drmanhattan` does not try to replace your network stack, your analytics provider or your monitoring backend.
 
 It does not open WebSocket connections, execute HTTP calls or guarantee that every team will model events with identical naming conventions. The package is intentionally narrower than that: it standardizes event construction, enrichment and publication so the rest of the system can evolve without forcing the domain layer to know too much about the final destination of those events.
 
 ## Repository
 
-- source: [github.com/animalab-netizen/go-drmanhatan](https://github.com/animalab-netizen/go-drmanhatan)
+- source: [github.com/animalab-netizen/go-drmanhattan](https://github.com/animalab-netizen/go-drmanhattan)
 
 ## Status
 
-`go-drmanhatan` is in early public release stage and evolving through incremental compatibility-safe improvements.
+`go-drmanhattan` is in early public release stage and evolving through incremental compatibility-safe improvements.
 
 ## Coordinates
 
-- module: `github.com/animalab-netizen/go-drmanhatan`
-- package: `drmanhatan`
-- version: `0.1.1`
+- module: `github.com/animalab-netizen/go-drmanhattan`
+- package: `drmanhattan`
+- version: `0.1.2`
 
 Installation:
 
 ```bash
-go get github.com/animalab-netizen/go-drmanhatan
+go get github.com/animalab-netizen/go-drmanhattan
 ```
 
 ## Public API
@@ -82,7 +82,7 @@ go get github.com/animalab-netizen/go-drmanhatan
 - `ProtocolFailure`
 - `ProtocolClose`
 - `EventFactory`
-- `DrManhatan`
+- `DrManhattan`
 - `ProtocolSessionTracker`
 - `WebSocketSessionTracker`
 
@@ -118,28 +118,28 @@ package main
 import (
     "fmt"
 
-    "github.com/animalab-netizen/go-drmanhatan/drmanhatan"
+    "github.com/animalab-netizen/go-drmanhattan/drmanhattan"
 )
 
 func main() {
-    bus := drmanhatan.NewDefaultEventBus(nil, nil)
-    bus.Subscribe(drmanhatan.ObserverFunc(func(event drmanhatan.Event) {
+    bus := drmanhattan.NewDefaultEventBus(nil, nil)
+    bus.Subscribe(drmanhattan.ObserverFunc(func(event drmanhattan.Event) {
         fmt.Println(event.Name, event.Attributes)
     }))
 
-    metadata := &drmanhatan.CommonMetadata{
+    metadata := &drmanhattan.CommonMetadata{
         AppVersion:  "1.0.0",
         Platform:    "go",
         Environment: "prod",
     }
 
-    tracker := drmanhatan.NewDrManhatan(
+    tracker := drmanhattan.NewDrManhattan(
         bus,
-        drmanhatan.NewEventFactory(metadata, nil),
+        drmanhattan.NewEventFactory(metadata, nil),
     )
 
     tracker.ScreenViewed("Home")
-    tracker.HTTPError("Checkout", drmanhatan.HttpError{Code: 500, Type: "server_error"})
+    tracker.HTTPError("Checkout", drmanhattan.HttpError{Code: 500, Type: "server_error"})
 }
 ```
 
@@ -147,8 +147,8 @@ func main() {
 
 ```go
 session := tracker.ProtocolSession(
-    drmanhatan.ProtocolMqtt,
-    drmanhatan.ProtocolEndpoint{Name: "broker"},
+    drmanhattan.ProtocolMqtt,
+    drmanhattan.ProtocolEndpoint{Name: "broker"},
     "mqtt-9",
 )
 
@@ -165,4 +165,4 @@ go test ./...
 
 ## Publishing
 
-See [PUBLICATION.md](/Users/caiosanchezchristino/Desktop/drmanhatan-projects/go-drmanhatan/PUBLICATION.md).
+See [PUBLICATION.md](/Users/caiosanchezchristino/Desktop/drmanhattan-projects/go-drmanhattan/PUBLICATION.md).
